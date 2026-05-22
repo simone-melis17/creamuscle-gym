@@ -1,0 +1,41 @@
+# Ambiente e configurazione locale
+.env
+.env.*
+*.local
+config.local.php
+
+# Dipendenze
+/vendor/
+/node_modules/
+
+# Log e cache
+*.log
+/logs/
+/cache/
+/tmp/
+/temp/
+
+# XAMPP / Apache
+.htpasswd
+
+# Sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Backup
+*.bak
+*.backup
+*.sql.bak
+
+# File sensibili (non committare credenziali reali)
+credentials.json
+secrets.*

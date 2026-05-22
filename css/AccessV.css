@@ -1,0 +1,168 @@
+:root {
+  --bg: #0b0c14;
+  --card-bg: rgba(25, 26, 37, 0.7);
+  --text: #ffffff;
+  --text-muted: #9aa0b5;
+  --accent: #e63946;
+  --accent-glow: rgba(230, 57, 70, 0.35);
+  --success: #4ade80;
+  --error: #f87171;
+  --radius-lg: 16px;
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* BACKGROUND FIGO */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #2a1418, #0b0c14 60%);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* GLOW BACKGROUND */
+body::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: var(--accent);
+  filter: blur(160px);
+  opacity: 0.15;
+  top: -100px;
+  right: -100px;
+}
+
+/* CONTAINER */
+.access-wrapper {
+  width: 100%;
+  max-width: 520px;
+  padding: 2rem;
+  z-index: 2;
+}
+
+/* CARD GLASS EFFECT */
+.access-card {
+  padding: 2.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* LINEA LUMINOSA TOP */
+.access-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+}
+
+/* TITOLI */
+.access-title {
+  margin: 0 0 1rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* TESTO */
+.access-text {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+/* UTENTE */
+.access-user {
+  color: var(--accent);
+  font-weight: 600;
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* LINK BUTTON */
+.access-link {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+  color: var(--accent);
+  border: 1px solid rgba(230, 57, 70, 0.5);
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* HOVER FIGO */
+.access-link:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px);
+}
+
+/* STATI */
+.success {
+  border-left: 3px solid var(--success);
+}
+
+.error {
+  border-left: 3px solid var(--error);
+}
+
+/* ICON EFFECT (facoltativo se vuoi aggiungere emoji ✔️❌) */
+.success .access-title::before {
+  content: "✔ ";
+  color: var(--success);
+}
+
+.error .access-title::before {
+  content: "✖ ";
+  color: var(--error);
+}
+
+/* ANIMAZIONE */
+.access-card {
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .access-wrapper {
+    padding: 1.5rem;
+  }
+
+  .access-card {
+    padding: 1.6rem;
+  }
+
+  .access-title {
+    font-size: 1.1rem;
+  }
+}

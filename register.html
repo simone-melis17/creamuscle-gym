@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREAMUSCLE - Registrazione</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.php" class="logo">
+          <span class="logo-mark"></span>
+          <span class="logo-text">CREAMUSCLE</span>
+        </a>
+        <nav class="main-nav">
+          <a href="index.php" class="nav-link">Home</a>
+          <a href="shop.php" class="nav-link">Shop</a>
+          <a href="abbonamenti.PHP" class="nav-link">Abbonamenti</a>
+          <a href="contatti.php" class="nav-link">Contatti</a>
+        </nav>
+        <div class="header-auth">
+          <a href="LogHTML.html" class="btn btn-outline btn-small">Login</a>
+          <a href="register.html" class="btn btn-primary btn-small">Registrati</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- REGISTRAZIONE -->
+      <section id="auth" class="section section-alt">
+        <div class="container auth-grid">
+          <div class="auth-intro">
+            <h1 class="section-title">Registrati</h1>
+            <p>
+              Crea il tuo account Creamuscle per attivare un abbonamento,
+              prenotare corsi e monitorare i tuoi progressi.
+            </p>
+          </div>
+
+          <div class="auth-forms">
+            <div class="auth-card">
+              <h3>Nuovo account</h3>
+              <form id="register-form" method="post" action="PHP/Cliente.php">
+                <div class="form-field">
+                </div>
+                <div class="form-field">
+                  <label for="register-name">Nome</label>
+                  <input
+                    type="text"
+                    id="register-name"
+                    name="register-name"
+                    placeholder="Mario"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-cognome">Cognome</label>
+                  <input
+                    type="text"
+                    id="register-cognome"
+                    name="register-cognome"
+                    placeholder="Rossi"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-eta">Data di nascita</label>
+                  <input
+                    type="date"
+                    id="register-eta"
+                    name="register-eta"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-email">Email</label>
+                  <input
+                    type="email"
+                    id="register-email"
+                    name="register-email"
+                    placeholder="nome@esempio.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-telefono">Numero di telefono</label>
+                  <input
+                    type="tel"
+                    id="register-telefono"
+                    name="register-telefono"
+                    placeholder="+39 333 1234567"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-password">Password</label>
+                  <input
+                    type="password"
+                    id="register-password"
+                    name="register-password"
+                    placeholder="Crea una password"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="register-password-confirm">Conferma password</label>
+                  <input
+                    type="password"
+                    id="register-password-confirm"
+                    name="register-password-confirm"
+                    placeholder="Ripeti la password"
+                    required
+                  />
+                </div>
+
+                <p id="password-error" class="form-error" style="display: none">
+                  Le password non coincidono.
+                </p>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  Crea account
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Creamuscle Gym. Tutti i diritti riservati.</span>
+        <span class="footer-page-indicator">03</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+
+        const form = document.getElementById("register-form");
+        const password = document.getElementById("register-password");
+        const confirm = document.getElementById(
+          "register-password-confirm"
+        );
+        const error = document.getElementById("password-error");
+
+        if (!form || !password || !confirm || !error) return;
+
+        form.addEventListener("submit", function (e) {
+          if (password.value !== confirm.value) {
+            e.preventDefault();
+            error.style.display = "block";
+            confirm.focus();
+          } else {
+            error.style.display = "none";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
+
