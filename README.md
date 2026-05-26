@@ -105,7 +105,3 @@ git push -u origin main
 - Progetto pensato per ambiente di sviluppo locale (XAMPP).
 - Le password nel database non sono hashate: adatto solo a scopi didattici/demo.
 - Aggiungi le immagini nella cartella `Foto/` se non sono incluse nel repository.
-
-## Licenza
-
-Progetto didattico — definire la licenza se necessario (es. MIT).
